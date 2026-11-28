@@ -4,14 +4,14 @@ go 1.27.4
 
 require (
 	github.com/andybalholm/brotli v1.3.0
-	github.com/bep/imagemeta v1.1.2
+	github.com/bep/imagemeta v1.2.1
 	github.com/dhowden/tag v0.0.0-20240417053706-3d75831295e8
-	github.com/gen2brain/gav1d v0.2.10
-	github.com/gen2brain/h265 v0.2.7
+	github.com/gen2brain/gav1d v0.3.0
+	github.com/gen2brain/h265 v0.3.0
 	github.com/gen2brain/jpegn v0.7.1
 	github.com/gen2brain/jxl v0.2.2
 	github.com/gen2brain/pngn v0.1.3
-	github.com/gen2brain/vpx v0.2.3
+	github.com/gen2brain/vpx v0.3.0
 	github.com/jackmordaunt/icns/v4 v4.2.0
 	github.com/kenshaw/colors v0.2.4
 	github.com/kenshaw/rasterm v0.3.1
@@ -27,28 +27,28 @@ require (
 	github.com/tc-hib/winres v0.3.1
 	github.com/ulikunitz/xz v0.5.17
 	github.com/xo/blitz v0.5.0
-	github.com/xo/ivy v0.3.0
-	github.com/xo/magic v0.9.1
+	github.com/xo/ivy v0.5.1
+	github.com/xo/magic v0.9.2
 	github.com/xo/magic/compress/xz v0.6.0
 	github.com/xo/magic/compress/zstd v0.6.0
-	github.com/xo/okage v0.22.1
-	github.com/xo/ox v0.0.0-20260927161223-bb2641a91b18
-	github.com/xo/transit v0.7.8
-	github.com/xo/transit/grammars/bash v0.7.8
-	github.com/xo/transit/grammars/c v0.7.8
-	github.com/xo/transit/grammars/cpp v0.7.8
-	github.com/xo/transit/grammars/go v0.7.8
-	github.com/xo/transit/grammars/html v0.7.8
-	github.com/xo/transit/grammars/java v0.7.8
-	github.com/xo/transit/grammars/javascript v0.7.8
-	github.com/xo/transit/grammars/json v0.7.8
-	github.com/xo/transit/grammars/python v0.7.8
-	github.com/xo/transit/grammars/ruby v0.7.8
-	github.com/xo/transit/grammars/rust v0.7.8
-	github.com/xo/transit/grammars/sql v0.7.8
-	github.com/xo/transit/grammars/typescript v0.7.8
-	github.com/xo/transit/styles v0.7.8
-	github.com/xo/zuzu v0.10.0
+	github.com/xo/okage v0.24.1
+	github.com/xo/ox v0.7.1
+	github.com/xo/transit v0.7.9
+	github.com/xo/transit/grammars/bash v0.7.9
+	github.com/xo/transit/grammars/c v0.7.9
+	github.com/xo/transit/grammars/cpp v0.7.9
+	github.com/xo/transit/grammars/go v0.7.9
+	github.com/xo/transit/grammars/html v0.7.9
+	github.com/xo/transit/grammars/java v0.7.9
+	github.com/xo/transit/grammars/javascript v0.7.9
+	github.com/xo/transit/grammars/json v0.7.9
+	github.com/xo/transit/grammars/python v0.7.9
+	github.com/xo/transit/grammars/ruby v0.7.9
+	github.com/xo/transit/grammars/rust v0.7.9
+	github.com/xo/transit/grammars/sql v0.7.9
+	github.com/xo/transit/grammars/typescript v0.7.9
+	github.com/xo/transit/styles v0.7.9
+	github.com/xo/zuzu v0.11.1
 	golang.org/x/image v0.48.0
 	golang.org/x/sys v0.50.0
 	golang.org/x/term v0.48.0
@@ -62,16 +62,16 @@ require (
 	github.com/bodgit/windows v1.0.1 // indirect
 	github.com/dsnet/compress v0.0.2-0.20230904184137-39efe44ab707 // indirect
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
-	github.com/klauspost/compress v1.20.4 // indirect
+	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/klauspost/pgzip v1.3.0 // indirect
 	github.com/lucasb-eyer/go-colorful v1.4.1 // indirect
 	github.com/mattn/go-sixel v0.0.14 // indirect
 	github.com/mikelolasagasti/xz v1.0.1 // indirect
-	github.com/minio/minlz v1.3.0 // indirect
+	github.com/minio/minlz v1.3.1 // indirect
 	github.com/nfnt/resize v0.0.0-20180221191011-83c6a9932646 // indirect
 	github.com/nwaples/rardecode/v2 v2.4.6 // indirect
-	github.com/pierrec/lz4/v4 v4.1.33 // indirect
+	github.com/pierrec/lz4/v4 v4.1.34 // indirect
 	github.com/scigolib/hdf5 v0.15.0 // indirect
 	github.com/soniakeys/quant v1.0.0 // indirect
 	github.com/sorairolake/lzip-go v0.3.8 // indirect
@@ -87,7 +87,7 @@ require (
 	github.com/xo/blitz/libblitz/macos-arm64 v0.1.8 // indirect
 	github.com/xo/blitz/libblitz/windows-amd64 v0.1.8 // indirect
 	github.com/xo/blitz/libblitz/windows-arm64 v0.1.8 // indirect
-	github.com/zeebo/xxh3 v1.1.1-0.20260908150653-f7225998cebf // indirect
+	github.com/zeebo/xxh3 v1.1.1-0.20261118193009-e05079abbd7d // indirect
 	go4.org v0.0.0-20261028031214-ed6929a230fe // indirect
 	golang.org/x/crypto v0.59.0 // indirect
 	golang.org/x/text v0.44.0 // indirect

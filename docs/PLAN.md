@@ -183,6 +183,11 @@ and `be6b7fe` (2025-05-27) moved the version to `ox.VersionString`. The flags
 are the `ox` struct tags on `ivcmd.Args`, and `ivctx` registers its own types
 with `ox`. Reason not recorded.
 
+ox v0.7.1 came on 2026-11-29. It reads `colors.Color` with no module of its
+own, so `iv` no longer imports `github.com/xo/ox/color` (ox D42). It also
+reads a `time.Duration` flag as a duration, so `-t 5s` works. Before, `-t`
+took a count of nanoseconds.
+
 ### D5. libvips decodes the formats that no Go package covers. Decided. Amended by D8. Amended by D56.
 
 `b7f68c3` (2024-02-08) added `github.com/xo/heif`, "not yet fully working", and
@@ -842,6 +847,11 @@ go-text/typesetting left the `go.mod` of `iv`.
 zuzu v0.10.0 came on 2026-11-26, with okage v0.22.1 and ivy v0.3.0. zuzu
 lays out a Mermaid graph with a copy of dagre, draws Mermaid in new colors,
 and takes the emoji font and the time in its parse (D65).
+
+zuzu v0.11.1 came on 2026-11-29, with okage v0.24.1 and ivy v0.5.1. The
+screenshots of Mermaid, Vega-Lite and the svg map did not change. ivy puts
+the lines of a Word document closer together, and the screenshot of the
+docx file changed with it. ivy v0.5.1 has the same 29 formats as v0.3.0.
 
 ### D37. A minimum size given on the command line is a hard floor. Decided.
 

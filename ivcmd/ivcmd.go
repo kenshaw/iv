@@ -25,8 +25,6 @@ import (
 	"github.com/kenshaw/iv/ivctx"
 	"github.com/kenshaw/iv/ivimg"
 	"github.com/kenshaw/rasterm"
-	// registers the color type of ox, which the color flags use
-	_ "github.com/xo/ox/color"
 )
 
 // DefaultEncoder is the encoder used when writing to a terminal.
