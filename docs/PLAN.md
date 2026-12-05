@@ -853,6 +853,9 @@ screenshots of Mermaid, Vega-Lite and the svg map did not change. ivy puts
 the lines of a Word document closer together, and the screenshot of the
 docx file changed with it. ivy v0.5.1 has the same 29 formats as v0.3.0.
 
+zuzu v0.12.0 came on 2026-12-06, with okage v0.26.0 and ivy v0.6.0. The help,
+the list of decoders and every screenshot did not change.
+
 ### D37. A minimum size given on the command line is a hard floor. Decided.
 
 `--min-width` and `--min-height` default to 64. With the defaults, `iv` grows
