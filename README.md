@@ -457,10 +457,11 @@ margin of `--pdf-margin` points.
 
 ## Building
 
-`iv` is cgo code, because blitz is. blitz links fontconfig and freetype on
-Linux, and only the libraries of the system on macOS and Windows. Every other
-decoder and encoder is pure Go. `iv` needs Go 1.27 or later, a C compiler,
-and the packages below.
+`iv` is cgo code, because the `blitz` decoder is. It draws Markdown, HTML
+and web pages, and links fontconfig and freetype on Linux, and only the
+libraries of the system on macOS and Windows. Every other decoder and
+encoder is pure Go. `iv` needs Go 1.27 or later, a C compiler, and the
+packages below.
 
 ### Linux
 

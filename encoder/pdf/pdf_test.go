@@ -130,6 +130,64 @@ func TestNonRGBA(t *testing.T) {
 	}
 }
 
+// TestLayout checks where each page puts its rows of the image. A page the
+// size of the image holds all of it at 96 dpi. A named page holds the rows
+// that fit inside the margin, from its top left corner, and the last page
+// holds the rows that are left (D67).
+func TestLayout(t *testing.T) {
+	fit, err := layout(image.Pt(400, 200), pageSizes["fit"], 36)
+	switch {
+	case err != nil:
+		t.Fatalf("expected no error, got: %v", err)
+	case len(fit) != 1:
+		t.Fatalf("expected one page, got %d", len(fit))
+	case fit[0].page != (pageSize{300, 150}) || fit[0].w != 300 || fit[0].h != 150 || fit[0].x != 0 || fit[0].y != 0:
+		t.Errorf("expected a page of 300x150pt that the image fills, got %+v", fit[0])
+	}
+	a4 := pageSizes["a4"]
+	strips, err := layout(image.Pt(600, 3000), a4, 36)
+	if err != nil {
+		t.Fatalf("expected no error, got: %v", err)
+	}
+	// the image fills the width inside the margin, so a page holds
+	// (841.89-72)/((595.276-72)/600) = 882.7 rows
+	if len(strips) != 4 {
+		t.Fatalf("expected 4 pages, got %d", len(strips))
+	}
+	for i, s := range strips {
+		rows := 882
+		if i == 3 {
+			rows = 3000 - 3*882
+		}
+		if s.src != image.Rect(0, i*882, 600, i*882+rows) {
+			t.Errorf("page %d: expected rows %d to %d, got %v", i+1, i*882, i*882+rows, s.src)
+		}
+		if s.page != a4 || s.x != 36 || s.y != 36 || s.w != a4.w-72 {
+			t.Errorf("page %d: expected the image at the top left margin of an a4 page, got %+v", i+1, s)
+		}
+	}
+	if _, err := layout(image.Pt(10, 10), a4, 400); err == nil {
+		t.Error("expected an error for a margin that leaves no room")
+	}
+}
+
+// TestKeepsPixels checks that each page holds its rows of the image at their
+// own pixels, which a reader does not smooth (D67).
+func TestKeepsPixels(t *testing.T) {
+	buf := encodeWith(t, tall(), "a4", 36)
+	got := regexp.MustCompile(`/Width (\d+)\s*/Height (\d+)`).FindAllSubmatch(buf, -1)
+	var sizes []string
+	for _, m := range got {
+		sizes = append(sizes, string(m[1])+"x"+string(m[2]))
+	}
+	if s, exp := strings.Join(sizes, " "), "600x882 600x882 600x882 600x354"; s != exp {
+		t.Errorf("expected images of %s, got %s", exp, s)
+	}
+	if bytes.Contains(buf, []byte("/Interpolate true")) {
+		t.Error("expected the images not to be smoothed")
+	}
+}
+
 // writer is an image that writes itself as a pdf.
 type writer struct {
 	image.Image

@@ -17,7 +17,7 @@ renderer (D1). Speed is not a goal (D2).
 
 ## Current state
 
-This is the state of 2026-11-27, after D66.
+This is the state of 2026-12-06, after D67.
 
 - One package for each format registers a decoder or an encoder from `init`,
   and a pipeline in `decoder` runs them (D10). `iv --list` names each one.
@@ -39,7 +39,8 @@ This is the state of 2026-11-27, after D66.
   (D64). xo/ivy draws office documents, ebooks, PDF, XPS, Photoshop files,
   LaTeX and other formats, and asks
   for a missing password (D49, D50, D51). A document that ivy opens is
-  written to a pdf as vectors (D55).
+  written to a pdf as vectors (D55), and any other image goes on a page with
+  the PDF writer of okage, which ivy writes with (D67).
 - Two decoders run an external command from `$PATH` (D7): `ffmpeg` and `tag`
   run `ffmpeg` and `ffprobe`.
 - `iv` plays an animated gif, png, webp or jpeg xl, a heic or avif sequence,
@@ -137,7 +138,7 @@ dbmeta D110. A bare number, as in D3, names a decision in this document.
 | [D52](#d52-a-scheduled-workflow-keeps-the-aur-packages-current-decided-amended-by-d66) | A scheduled workflow keeps the AUR packages current | Decided. Amended by D66 |
 | [D53](#d53-the-release-workflow-runs-only-for-a-version-tag-decided) | The Release workflow runs only for a version tag | Decided |
 | [D54](#d54-a-script-makes-the-screenshots-of-the-readme-in-ghostty-decided) | A script makes the screenshots of the README in Ghostty | Decided |
-| [D55](#d55-a-document-is-written-to-a-pdf-with-ivy-as-vectors-decided) | A document is written to a pdf with ivy, as vectors | Decided |
+| [D55](#d55-a-document-is-written-to-a-pdf-with-ivy-as-vectors-decided-amended-by-d67) | A document is written to a pdf with ivy, as vectors | Decided. Amended by D67 |
 | [D56](#d56-pure-go-codecs-replace-libvips-decided-amends-d5-amends-d8-amends-d9-amends-d22-amends-d27-amended-by-d57) | Pure Go codecs replace libvips | Decided. Amends D5. Amends D8. Amends D9. Amends D22. Amends D27. Amended by D57 |
 | [D57](#d57-the-decoders-convert-colors-to-srgb-with-the-icc-package-of-ivy-decided-amends-d56) | The decoders convert colors to sRGB with the icc package of ivy | Decided. Amends D56 |
 | [D58](#d58---page-selects-a-top-level-image-of-a-heic-or-avif-file-decided) | --page selects a top-level image of a heic or avif file | Decided |
@@ -149,6 +150,7 @@ dbmeta D110. A bare number, as in D3, names a decision in this document.
 | [D64](#d64-ivy-draws-latex-and-plain-tex-and-zuzu-draws-the-math-of-katex-decided) | ivy draws LaTeX and plain TeX, and zuzu draws the math of KaTeX | Decided |
 | [D65](#d65-zuzu-takes-the-emoji-font-and-the-time-when-it-parses-decided) | zuzu takes the emoji font and the time when it parses | Decided |
 | [D66](#d66-a-scheduled-workflow-keeps-the-homebrew-formula-current-decided-amends-d52) | A scheduled workflow keeps the Homebrew formula current | Decided. Amends D52 |
+| [D67](#d67-the-pdf-encoder-puts-an-image-on-a-page-with-okage-not-blitz-decided-amends-d55) | The pdf encoder puts an image on a page with okage, not blitz | Decided. Amends D55 |
 
 ### D1. iv draws images with terminal graphics and never as text. Decided.
 
@@ -1427,7 +1429,7 @@ output of `iv` looks like in Ghostty, made by a script.
 - A screen lock makes each screenshot black, so the script must run while
   the screen is not locked.
 
-### D55. A document is written to a pdf with ivy, as vectors. Decided.
+### D55. A document is written to a pdf with ivy, as vectors. Decided. Amended by D67.
 
 On 2026-11-19, a maintainer asked to write a pdf with the PDF writer of
 ivy. The ivy commit `8bb9f50` has it, in `pdf/pdfenc`. It writes the pages
@@ -1736,6 +1738,40 @@ workflow that runs on a schedule, as the AUR bump does.
   read the release notes from the GitHub API. A bump stops, and pushes
   nothing, when the request fails or the release has no notes.
 - Announce Release keeps only the Discord announcement.
+
+### D67. The pdf encoder puts an image on a page with okage, not blitz. Decided. Amends D55.
+
+On 2026-12-06, a maintainer asked to move the `pdf` encoder to ivy. Until
+then, the encoder put an image that is not a document on a page with
+`blitz.EncodePDF`, as `255f953` (2026-09-13) did before ivy had a PDF
+writer. So the `pdf` encoder needed cgo, and `decoder/blitz` was not the
+only package that did.
+
+- The encoder now writes the page with `github.com/xo/okage/pdf`, the PDF
+  writer that the `pdfenc` package of ivy writes with. `iv` already
+  requires okage, so no module is added.
+- It does not go through `pdfenc`. `pdfenc` writes a page that it cannot
+  draw as vectors as one image of the whole page, at the resolution of
+  `WithRasterDPI`. An image with a margin would then be resampled, and its
+  margin would be pixels too.
+- The layout is the layout of blitz. With `--pdf-page fit`, the page is the
+  size of the image at 96 pixels to the inch. With `a4` or `letter`, the
+  image fills the width of the page inside `--pdf-margin`, and the rows
+  that do not fit go on the next page, from its top margin.
+- The pdf holds the pixels of each page as they are, with no
+  `/Interpolate`, so a reader does not smooth a QR code. blitz composited an
+  image with alpha over white. okage keeps the alpha as a soft mask, and a
+  reader draws the page over white, so the page looks the same.
+- On 2026-12-06, a dice photo, a tux png with alpha, a QR code, a Markdown
+  page on A4 and on Letter, and an image of 600x3000 on 4 A4 pages were
+  written with both encoders. ivy drew each page of each file the same, to
+  the pixel. `TestLayout` and `TestKeepsPixels` in `encoder/pdf` hold the
+  layout and the pixels.
+- `iv -o out.pdf` of the photo `testdata/jpeg/precision.jpg` took 81 ms in
+  place of 65 ms, and wrote 1.56 MB in place of 1.72 MB. Speed is not a
+  goal (D2).
+
+Only `decoder/blitz` needs cgo now. D9 holds for it.
 
 ## Open questions for the maintainers
 
