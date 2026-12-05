@@ -99,6 +99,40 @@ jobs:
         run: |
           go test -race -timeout 30m -v ./...
 
+  # iv builds with cgo off, with no blitz decoder (D68). The race detector
+  # needs cgo, so this job runs the tests without it
+  nocgo:
+    name: Test (no cgo)
+    runs-on: ubuntu-26.04
+    env:
+      CGO_ENABLED: '0'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install decoder commands
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg
+
+      - name: Install Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: ${{ env.GO_VERSION }}
+
+      - name: Build
+        run: |
+          go build ./...
+
+      - name: Vet
+        run: |
+          go vet ./...
+
+      - name: Test
+        run: |
+          go test -timeout 30m -v ./...
+
   lint:
     name: Lint
     runs-on: ubuntu-26.04

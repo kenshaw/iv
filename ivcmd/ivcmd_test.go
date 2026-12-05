@@ -66,9 +66,12 @@ func TestTargets(t *testing.T) {
 			exp:  []Target{{Name: "WIFI:ssid", IsString: true}},
 		},
 		{
-			name: "http url",
-			args: []string{"https://example.com/a.png"},
-			exp:  []Target{{Name: "https://example.com/a.png", IsString: true}},
+			// the blitz-url decoder takes a url, so a build with no blitz
+			// reads it as the name of a file, which is missing (D68)
+			name:    "http url",
+			args:    []string{"https://example.com/a.png"},
+			exp:     []Target{{Name: "https://example.com/a.png", IsString: true}},
+			wantErr: !withBlitz,
 		},
 		{
 			name: "uri",
@@ -331,9 +334,15 @@ func TestExecReportsRenderErrors(t *testing.T) {
 
 func TestDecoderRegistryIsPopulated(t *testing.T) {
 	// importing ivcmd must register the full decoder and encoder sets
-	for _, name := range []string{"png", "jpeg", "heic", "avif", "okage", "blitz", "qr", "data", "blitz-url"} {
+	for _, name := range []string{"png", "jpeg", "heic", "avif", "okage", "qr", "data"} {
 		if _, ok := decoder.Get(name); !ok {
 			t.Errorf("expected the %q decoder to be registered", name)
+		}
+	}
+	// a build with cgo off, or with the tag noblitz, has no blitz (D68)
+	for _, name := range []string{"blitz", "blitz-url"} {
+		if _, ok := decoder.Get(name); ok != withBlitz {
+			t.Errorf("expected the %q decoder to be registered: %t, got %t", name, withBlitz, ok)
 		}
 	}
 	if !errors.Is(func() error { _, _, err := decoder.DecodeString(context.Background(), "nope:whatever"); return err }(), decoder.ErrNotSupported) {

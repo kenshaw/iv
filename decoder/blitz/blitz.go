@@ -1,3 +1,5 @@
+//go:build cgo
+
 // Package blitz supplies a html and markdown decoder for iv, rendering
 // documents and remote pages with the blitz browser engine.
 //

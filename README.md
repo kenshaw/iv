@@ -463,6 +463,16 @@ libraries of the system on macOS and Windows. Every other decoder and
 encoder is pure Go. `iv` needs Go 1.27 or later, a C compiler, and the
 packages below.
 
+With cgo off, `iv` builds with Go alone, with no C compiler and no package.
+That build has no `blitz` decoder, so it draws no Markdown, HTML or web page,
+and opens no `http` or `https` url. To leave blitz out with cgo on, build
+with the tag `noblitz`:
+
+```sh
+$ CGO_ENABLED=0 go build .
+$ go build -tags noblitz .
+```
+
 ### Linux
 
 ```sh

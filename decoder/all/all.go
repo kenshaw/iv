@@ -6,7 +6,6 @@ import (
 	_ "github.com/kenshaw/iv/decoder/archives"
 	_ "github.com/kenshaw/iv/decoder/avif"
 	_ "github.com/kenshaw/iv/decoder/binwalk"
-	_ "github.com/kenshaw/iv/decoder/blitz"
 	_ "github.com/kenshaw/iv/decoder/bmp"
 	_ "github.com/kenshaw/iv/decoder/data"
 	_ "github.com/kenshaw/iv/decoder/exr"

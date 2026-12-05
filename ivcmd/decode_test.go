@@ -198,6 +198,16 @@ func TestDecodeFile(t *testing.T) {
 			for _, d := range matched {
 				names = append(names, d.Name)
 			}
+			if test.dec == "blitz" && !withBlitz {
+				// a build with no blitz has no decoder for the file (D68)
+				if len(matched) != 0 {
+					t.Errorf("expected no decoder, got %v", names)
+				}
+				if _, _, err := decoder.DecodeFile(ctx, pathName); !errors.Is(err, decoder.ErrNotSupported) {
+					t.Errorf("expected %v, got: %v", decoder.ErrNotSupported, err)
+				}
+				return
+			}
 			if len(matched) == 0 || matched[0].Name != test.dec {
 				t.Errorf("expected the %s decoder, got %v", test.dec, names)
 			}
@@ -348,6 +358,13 @@ func TestDecodeURL(t *testing.T) {
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			img, mime, err := decoder.DecodeString(testContext(t), srv.URL+test.path)
+			if !withBlitz {
+				// a build with no blitz opens no url (D68)
+				if !errors.Is(err, decoder.ErrNotSupported) {
+					t.Errorf("expected %v, got: %v", decoder.ErrNotSupported, err)
+				}
+				return
+			}
 			if err != nil {
 				t.Fatalf("expected no error, got: %v", err)
 			}
@@ -564,6 +581,13 @@ func TestDecodeComicArchive(t *testing.T) {
 // document is one page when nothing sets a display size.
 func TestDecodeMarkdownPages(t *testing.T) {
 	pathName := filepath.Join("..", "testdata", "blitz", "sample.md")
+	if !withBlitz {
+		// a build with no blitz has no decoder for Markdown (D68)
+		if _, _, err := decoder.DecodeFile(testContext(t), pathName); !errors.Is(err, decoder.ErrNotSupported) {
+			t.Errorf("expected %v, got: %v", decoder.ErrNotSupported, err)
+		}
+		return
+	}
 	decode := func(width, height, page uint) image.Image {
 		t.Helper()
 		c := ivctx.New()

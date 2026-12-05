@@ -43,7 +43,7 @@ every other agent read the same rules. Edit this file, not that one.
 | measuring a change for speed | the Performance section of `README.md`, and D26 |
 | changing animation | `ivcmd/animate.go`, `decoder/anim.go`, D19, D42 and D43 |
 | changing how the output of `iv` looks in a terminal | `docs/screenshots/screenshots.sh`. Run it, and look at each screenshot |
-| changing a workflow | D14, D15, D52, D53 and D66, and the comments in `.github/workflows/` |
+| changing a workflow | D14, D15, D52, D53, D66 and D68, and the comments in `.github/workflows/` |
 | writing a document, a code comment, an error message or a commit message | the `simple-english` skill. Load it first |
 | writing or reviewing Go code | the `go-pedantry` skill. Load it first, then the Go conventions below |
 | adding or updating an agent skill | the Agent skills section of `CONTRIBUTING.md`, and D21 |
@@ -99,9 +99,10 @@ dbmeta D110. A bare number, as in D3, names a decision of this repository, in
 
 These are the conventions that the code follows today.
 
-- `iv` is cgo code, because blitz is (D9, D56). On Linux it needs fontconfig
-  and freetype. Every codec of a raster format is pure Go, and has no C
-  library (D56). `README.md` names the packages for each platform.
+- `iv` is cgo code, because the `blitz` decoder is (D9, D56). On Linux it
+  needs fontconfig and freetype. Every other decoder and encoder is pure Go
+  (D56, D67). With cgo off, or with the tag `noblitz`, `iv` builds with no
+  `blitz` decoder (D68). `README.md` names the packages for each platform.
 - A package comment starts with "Package <name> supplies a ... decoder for
   iv", or the same for an encoder.
 - A decoder or an encoder registers itself from `init` and never from a
@@ -156,7 +157,15 @@ golangci-lint run ./...
 ```
 
 CI runs `go test -race -timeout 30m -v ./...` on Linux amd64 and arm64, macOS
-and Windows (D14). It runs `golangci-lint run ./...` with the release that the
+and Windows (D14). The job `Test (no cgo)` builds, vets and tests on Linux
+with `CGO_ENABLED=0`, with no race detector (D68). If you changed what a build
+with no blitz does, run its tests too:
+
+```sh
+CGO_ENABLED=0 go test -timeout 30m ./...
+```
+
+CI runs `golangci-lint run ./...` with the release that the
 Lint job in `.github/workflows/test.yml` pins (D29). The tests need every
 decoder command, which is `ffmpeg` and its `ffprobe` (D27, D49).
 

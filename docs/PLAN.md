@@ -17,7 +17,7 @@ renderer (D1). Speed is not a goal (D2).
 
 ## Current state
 
-This is the state of 2026-12-06, after D67.
+This is the state of 2026-12-06, after D68.
 
 - One package for each format registers a decoder or an encoder from `init`,
   and a pipeline in `decoder` runs them (D10). `iv --list` names each one.
@@ -92,12 +92,12 @@ dbmeta D110. A bare number, as in D3, names a decision in this document.
 | [D6](#d6-iv-selects-a-decoder-by-the-mime-type-of-the-content-decided-amended-by-d17) | iv selects a decoder by the mime type of the content | Decided. Amended by D17 |
 | [D7](#d7-an-external-command-is-found-in-path-when-a-decoder-first-uses-it-decided-amended-by-d18-amended-by-d47) | An external command is found in $PATH when a decoder first uses it | Decided. Amended by D18. Amended by D47 |
 | [D8](#d8-the-libvips-binding-is-cshumvipsgen-decided-amends-d5-amended-by-d56) | The libvips binding is cshum/vipsgen | Decided. Amends D5. Amended by D56 |
-| [D9](#d9-iv-is-cgo-code-decided-amended-by-d28-amended-by-d56) | iv is cgo code | Decided. Amended by D28. Amended by D56 |
+| [D9](#d9-iv-is-cgo-code-decided-amended-by-d28-amended-by-d56-amended-by-d68) | iv is cgo code | Decided. Amended by D28. Amended by D56. Amended by D68 |
 | [D10](#d10-decoders-and-encoders-register-themselves-and-one-pipeline-runs-them-decided) | Decoders and encoders register themselves, and one pipeline runs them | Decided |
 | [D11](#d11-test-data-has-one-folder-per-decoder-and-testsh-renders-all-of-it-decided) | Test data has one folder per decoder, and test.sh renders all of it | Decided |
 | [D12](#d12-a-test-skips-when-its-tool-its-library-support-or-its-file-is-missing-proposed-amended-by-d27) | A test skips when its tool, its library support or its file is missing | Proposed. Amended by D27 |
 | [D13](#d13-test-data-is-checked-out-with-no-line-ending-conversion-decided) | Test data is checked out with no line ending conversion | Decided |
-| [D14](#d14-ci-tests-on-linux-macos-and-windows-and-linux-runs-ubuntu-2604-decided) | CI tests on Linux, macOS and Windows, and Linux runs ubuntu-26.04 | Decided |
+| [D14](#d14-ci-tests-on-linux-macos-and-windows-and-linux-runs-ubuntu-2604-decided-amended-by-d68) | CI tests on Linux, macOS and Windows, and Linux runs ubuntu-26.04 | Decided. Amended by D68 |
 | [D15](#d15-a-release-builds-for-linux-macos-and-windows-decided) | A release builds for Linux, macOS and Windows | Decided |
 | [D16](#d16-markdown-html-and-web-pages-render-with-xoblitz-decided-amended-by-d38) | Markdown, HTML and web pages render with xo/blitz | Decided. Amended by D38 |
 | [D17](#d17-mime-detection-uses-libmagic-through-xomagic-decided-amends-d6) | Mime detection uses libmagic through xo/magic | Decided. Amends D6 |
@@ -151,6 +151,7 @@ dbmeta D110. A bare number, as in D3, names a decision in this document.
 | [D65](#d65-zuzu-takes-the-emoji-font-and-the-time-when-it-parses-decided) | zuzu takes the emoji font and the time when it parses | Decided |
 | [D66](#d66-a-scheduled-workflow-keeps-the-homebrew-formula-current-decided-amends-d52) | A scheduled workflow keeps the Homebrew formula current | Decided. Amends D52 |
 | [D67](#d67-the-pdf-encoder-puts-an-image-on-a-page-with-okage-not-blitz-decided-amends-d55) | The pdf encoder puts an image on a page with okage, not blitz | Decided. Amends D55 |
+| [D68](#d68-iv-builds-with-cgo-off-with-no-blitz-decoder-decided-amends-d9-amends-d14) | iv builds with cgo off, with no blitz decoder | Decided. Amends D9. Amends D14 |
 
 ### D1. iv draws images with terminal graphics and never as text. Decided.
 
@@ -236,7 +237,7 @@ option of zero. The nearest kernel is 0, so `Image.Resize` in `vips/` scaled
 small images with lanczos3 where `ivimg.Nearest` asked for nearest neighbor.
 `TestResizeNearest` fails when that happens again.
 
-### D9. iv is cgo code. Decided. Amended by D28. Amended by D56.
+### D9. iv is cgo code. Decided. Amended by D28. Amended by D56. Amended by D68.
 
 libvips arrived in `ff44958` (2024-04-11), and from then on `iv` links C
 libraries: libvips, mupdf through go-fitz, and fontconfig and freetype for
@@ -293,7 +294,7 @@ files stop being detected as images once their newlines become CRLF.
 `19c8f46` added `!/testdata/**` to `.gitignore`, because the patterns that
 ignore stray output also match the test files.
 
-### D14. CI tests on Linux, macOS and Windows, and Linux runs ubuntu-26.04. Decided.
+### D14. CI tests on Linux, macOS and Windows, and Linux runs ubuntu-26.04. Decided. Amended by D68.
 
 The test workflow runs on `ubuntu-26.04`, `ubuntu-26.04-arm`, `macos-latest`
 and `windows-latest`. `8e060d0` (2026-06-23) first moved Linux to 26.04, and
@@ -1772,6 +1773,29 @@ only package that did.
   goal (D2).
 
 Only `decoder/blitz` needs cgo now. D9 holds for it.
+
+### D68. iv builds with cgo off, with no blitz decoder. Decided. Amends D9. Amends D14.
+
+On 2026-12-06, a maintainer asked to leave the blitz decoder out of a
+build with cgo off. After D67, `decoder/blitz` is the only package that
+needs cgo.
+
+- `decoder/all/blitz.go` imports `decoder/blitz`, with the constraint
+  `//go:build cgo && !noblitz`. The go tool sets the tag `cgo` when cgo is
+  on. A build with `CGO_ENABLED=0`, or with `-tags noblitz`, does not
+  register the `blitz` and `blitz-url` decoders.
+- Each file of `decoder/blitz` has the constraint `cgo`, so `go build
+  ./...`, `go vet ./...` and `go test ./...` work with cgo off.
+- Such a build draws no Markdown, HTML or web page, and opens no `http` or
+  `https` url, because `blitz-url` opens them. A Markdown or HTML file is
+  `not supported`. Every other decoder and encoder works.
+- `withBlitz` in `ivcmd` is true when the build has blitz. A test that needs
+  blitz checks that a build without it gives `decoder.ErrNotSupported`. It
+  does not skip (D27).
+- The Test workflow has a job `Test (no cgo)` on `ubuntu-26.04`, which
+  builds, vets and tests with `CGO_ENABLED=0`. It runs the tests without
+  the race detector, which needs cgo. The release still builds with cgo on,
+  with blitz.
 
 ## Open questions for the maintainers
 
