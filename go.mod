@@ -26,28 +26,28 @@ require (
 	github.com/spakin/netpbm v1.4.0
 	github.com/tc-hib/winres v0.3.1
 	github.com/ulikunitz/xz v0.5.18
-	github.com/xo/blitz v0.5.0
+	github.com/xo/blitz v0.5.1
 	github.com/xo/ivy v0.6.0
-	github.com/xo/magic v0.9.2
-	github.com/xo/magic/compress/xz v0.6.0
+	github.com/xo/magic v0.10.1
+	github.com/xo/magic/compress/xz v0.10.1
 	github.com/xo/magic/compress/zstd v0.6.0
 	github.com/xo/okage v0.26.0
-	github.com/xo/ox v0.8.0
-	github.com/xo/transit v0.8.1
-	github.com/xo/transit/grammars/bash v0.8.1
-	github.com/xo/transit/grammars/c v0.8.1
-	github.com/xo/transit/grammars/cpp v0.8.1
-	github.com/xo/transit/grammars/go v0.8.1
-	github.com/xo/transit/grammars/html v0.8.1
-	github.com/xo/transit/grammars/java v0.8.1
-	github.com/xo/transit/grammars/javascript v0.8.1
-	github.com/xo/transit/grammars/json v0.8.1
-	github.com/xo/transit/grammars/python v0.8.1
-	github.com/xo/transit/grammars/ruby v0.8.1
-	github.com/xo/transit/grammars/rust v0.8.1
-	github.com/xo/transit/grammars/sql v0.8.1
-	github.com/xo/transit/grammars/typescript v0.8.1
-	github.com/xo/transit/styles v0.8.1
+	github.com/xo/ox v0.9.0
+	github.com/xo/transit v0.8.2
+	github.com/xo/transit/grammars/bash v0.8.2
+	github.com/xo/transit/grammars/c v0.8.2
+	github.com/xo/transit/grammars/cpp v0.8.2
+	github.com/xo/transit/grammars/go v0.8.2
+	github.com/xo/transit/grammars/html v0.8.2
+	github.com/xo/transit/grammars/java v0.8.2
+	github.com/xo/transit/grammars/javascript v0.8.2
+	github.com/xo/transit/grammars/json v0.8.2
+	github.com/xo/transit/grammars/python v0.8.2
+	github.com/xo/transit/grammars/ruby v0.8.2
+	github.com/xo/transit/grammars/rust v0.8.2
+	github.com/xo/transit/grammars/sql v0.8.2
+	github.com/xo/transit/grammars/typescript v0.8.2
+	github.com/xo/transit/styles v0.8.2
 	github.com/xo/zuzu v0.12.0
 	golang.org/x/image v0.48.0
 	golang.org/x/sys v0.50.0
@@ -77,17 +77,17 @@ require (
 	github.com/sorairolake/lzip-go v0.3.8 // indirect
 	github.com/spf13/afero v1.16.1 // indirect
 	github.com/stangelandcl/ppmd v0.1.1 // indirect
-	github.com/xo/blitz/libblitz/freebsd-amd64 v0.1.8 // indirect
-	github.com/xo/blitz/libblitz/linux-amd64 v0.1.8 // indirect
-	github.com/xo/blitz/libblitz/linux-amd64-musl v0.1.8 // indirect
-	github.com/xo/blitz/libblitz/linux-arm64 v0.1.8 // indirect
-	github.com/xo/blitz/libblitz/linux-arm64-musl v0.1.8 // indirect
-	github.com/xo/blitz/libblitz/linux-armv7 v0.1.8 // indirect
-	github.com/xo/blitz/libblitz/macos-amd64 v0.1.8 // indirect
-	github.com/xo/blitz/libblitz/macos-arm64 v0.1.8 // indirect
-	github.com/xo/blitz/libblitz/windows-amd64 v0.1.8 // indirect
-	github.com/xo/blitz/libblitz/windows-arm64 v0.1.8 // indirect
-	github.com/zeebo/xxh3 v1.1.1-0.20261202184556-c6fdb4dbc380 // indirect
+	github.com/xo/blitz/libblitz/freebsd-amd64 v0.1.9 // indirect
+	github.com/xo/blitz/libblitz/linux-amd64 v0.1.9 // indirect
+	github.com/xo/blitz/libblitz/linux-amd64-musl v0.1.9 // indirect
+	github.com/xo/blitz/libblitz/linux-arm64 v0.1.9 // indirect
+	github.com/xo/blitz/libblitz/linux-arm64-musl v0.1.9 // indirect
+	github.com/xo/blitz/libblitz/linux-armv7 v0.1.9 // indirect
+	github.com/xo/blitz/libblitz/macos-amd64 v0.1.9 // indirect
+	github.com/xo/blitz/libblitz/macos-arm64 v0.1.9 // indirect
+	github.com/xo/blitz/libblitz/windows-amd64 v0.1.9 // indirect
+	github.com/xo/blitz/libblitz/windows-arm64 v0.1.9 // indirect
+	github.com/zeebo/xxh3 v1.2.0 // indirect
 	go4.org v0.0.0-20261028031214-ed6929a230fe // indirect
 	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
